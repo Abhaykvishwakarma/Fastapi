@@ -1,7 +1,7 @@
 from fastapi import Response,HTTPException,Depends,APIRouter
 from sqlalchemy.orm import session
 from typing import List
-from .. import schemas,models
+from .. import schemas,models,oauth2
 from ..database import get_db
 
 router = APIRouter(
@@ -20,7 +20,7 @@ def get_post(db:session = Depends(get_db)):
     return post
 
 @router.post("/",status_code=201,response_model=schemas.Post)
-def create_post(post: schemas.PostCreate,db:session = Depends(get_db)):
+def create_post(post: schemas.PostCreate,db:session = Depends(get_db),user_id:int = Depends(oauth2.get_current_user)):
     # post_dict = post.model_dump()
     # post_dict["id"] = randrange(0,100000)
     # my_post.append(post_dict)
