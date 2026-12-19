@@ -7,7 +7,7 @@ from .. import database,schemas,utils,models,oauth2
 
 router = APIRouter(tags=['Authentication'])
 
-@router.post("/login")
+@router.post("/login",response_model=schemas.token)
 def login(user_credentials:OAuth2PasswordRequestForm = Depends(),db:Session = Depends(database.get_db)):
 
     user = db.query(models.User).filter(models.User.email == user_credentials.username).first()
@@ -20,4 +20,4 @@ def login(user_credentials:OAuth2PasswordRequestForm = Depends(),db:Session = De
 
     access_token = oauth2.create_access_token(data={"user_id":user.id})
 
-    return {"Access_token":access_token,"Token_type":"Bearer"}
+    return {"access_token":access_token,"token_type":"Bearer"}

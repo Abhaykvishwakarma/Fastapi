@@ -5,25 +5,11 @@ from typing import Optional
 class PostBase(BaseModel):
     title: str
     content:str
-    published:bool=True
+    published:bool
 
 class PostCreate(PostBase):
     pass
 
-class Post(BaseModel):
-    id:int
-    title:str
-    content:str
-    published:bool
-    created_at:datetime
-
-    class config:
-        orm_mode = True
-
-class Usercreate(BaseModel):
-    email:EmailStr
-    password : str
-    
 
 class UserOut(BaseModel):
     id : int
@@ -32,6 +18,22 @@ class UserOut(BaseModel):
 
     class config:
         orm_mode = True
+
+
+class Post(PostBase):
+    id:int
+    owner_id:int
+    created_at:datetime
+    owner:UserOut
+    
+
+    class config:
+        orm_mode = True
+
+class Usercreate(BaseModel):
+    email:EmailStr
+    password : str
+    
 
 class UserLogin(BaseModel):
     email:EmailStr
